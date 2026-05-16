@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopZveyrra</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <meta name="description" content="Discover and shop curated affiliate products across tech, home, fashion, and more on ShopZveyrra.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css?v=67">
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Prevent Dark Mode FOUC -->
+    <script>
+        (function() {
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && prefersDark)) {
+                document.documentElement.classList.add('dark-mode');
+            }
+        })();
+    </script>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            <img src="logo.png?v=5" alt="Logo" class="logo-img">
+            <span class="logo-text">ShopZveyrra</span>
+        </a>
+        <div class="search-container">
+            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Search products...">
+        </div>
+        <div class="nav-links">
+            <button id="about-btn" class="btn">About</button>
+            <button id="theme-toggle" class="btn" aria-label="Toggle dark mode">🌙</button>
+        </div>
+    </header>
+
+    <div class="categories-wrapper" id="categories-container">
+        <!-- Categories injected dynamically by app.js -->
+    </div>
+
+    <!-- Fixed Background Watermark -->
+    <div class="background-watermark">
+        <div class="watermark-content">
+            <div class="line"></div>
+            <span id="watermark-text">SHOP MORE. SAVE MORE. SMILE MORE.</span>
+            <div class="line"></div>
+        </div>
+        <svg class="watermark-smile" viewBox="0 0 100 30">
+            <path d="M 10,5 Q 50,25 90,5" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    <main class="container" id="main-container">
+        <!-- Sections will be injected dynamically -->
+        <div class="loading">Loading products...</div>
+    </main>
+
+    <!-- About Modal -->
+    <div id="about-modal" class="modal-overlay">
+        <div class="modal-card">
+            <button id="close-modal" class="close-btn">&times;</button>
+            <h2>About ShopZveyrra</h2>
+            <p>Welcome to ShopZveyrra, your ultimate destination to discover trending products all in one place! We believe that upgrading your daily routine shouldn't be complicated, which is why we have carefully curated a collection that perfectly balances style, function, and value. From the everyday home essentials you rely on to the latest viral finds taking the internet by storm, we are constantly hunting down the popular items people love. Whether you are looking for simple lifestyle upgrades or fresh ideas to spark your inspiration, ShopZveyrra is here to deliver. Explore our new arrivals and find your next favorite thing today!</p>
+        </div>
+    </div>
+
+    <!-- Floating Category Switcher Arrows -->
+    <button id="prev-category" class="floating-arrow left-arrow" aria-label="Previous Category">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <button id="next-category" class="floating-arrow right-arrow" aria-label="Next Category">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+
+    <!-- App Scripts -->
+    <script src="js/supabase.js?v=65"></script>
+    <script src="js/app_v2.js?v=69"></script>
+</body>
+</html>
